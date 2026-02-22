@@ -1,143 +1,227 @@
- PacePilot - AI-Powered Productivity OS
-https://img.shields.io/badge/PacePilot-v1.0-blue
-https://img.shields.io/badge/PHP-8.0+-purple
-https://img.shields.io/badge/MySQL-5.7+-orange
-https://img.shields.io/badge/Python-3.8+-green
-https://img.shields.io/badge/Hugging%2520Face-Transformers-yellow
+# 🧭 PacePilot - AI-Powered Productivity OS
 
-PacePilot is an all-in-one productivity system combining task management, habit tracking, goal setting, and media tracking with AI-powered scheduling and insights.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-✨ Core Features
-Module	Description	AI Integration
- Tasks	Create, edit, delete tasks with priority levels	Natural language parsing, priority classification
- Habits	Track daily/weekly/monthly habits with streaks	Pattern analysis, optimal time prediction
- Goals	Set long-term goals with subtasks & progress tracking	Progress analysis & suggestions
- Media	Track books/articles/videos with spaced repetition	Review scheduling, retention scoring
- Dashboard	Interactive charts & overview of all activities	Task trends, habit frequency, upcoming deadlines
- 
- Tech Stack
-Backend
-PHP 8.0+ - Core application logic
-MySQL 5.7+ - Database
-Python 3.8+ - AI processing scripts
-Hugging Face Transformers - NLP models
+PacePilot is a comprehensive, all-in-one productivity platform that combines task management, habit tracking, goal setting, and media learning with intelligent AI-powered scheduling. Built during an internship, this project demonstrates full-stack development with integrated machine learning capabilities.
 
-Frontend
-HTML5, CSS3, JavaScript
-Chart.js (visualizations)
-Font Awesome 6 (icons)
+![PacePilot Dashboard]<img width="1920" height="975" alt="Screenshot 2026-02-22 183218" src="https://github.com/user-attachments/assets/15934132-37fb-432e-85a0-dec9f5bf8969" />
+<img width="1920" height="969" alt="Screenshot 2026-02-22 183346" src="https://github.com/user-attachments/assets/48386af6-9482-4496-96e7-07db4769ad1e" />
 
-AI Models
-distilbert-base-uncased - Text classification
-finiteautomata/bertweet-base-sentiment-analysis - Sentiment analysis
 
-📁 Quick Project Structure
-text
+## ✨ Features
+
+###  Smart Task Management
+- Create tasks with natural language input (e.g., "Write a 30-minute report about the project by Friday")
+- AI-powered priority classification (high/medium/low)
+- Automatic duration estimation and time suggestions
+- Due date tracking and completion status
+
+###  Habit Tracker
+- Track daily, weekly, or monthly habits
+- Streak counting and maintenance
+- AI-powered optimal time suggestions for new habits
+- Habit analysis with personalized recommendations
+- Visual progress indicators
+
+###  Goal Setting
+- Create goals with target dates
+- Break goals down into manageable tasks
+- Track progress with visual progress bars
+- Goal analysis with completion statistics
+
+### Media Learning System
+- Track books, articles, videos, podcasts, and courses
+- Spaced repetition review system (stages 1-5)
+- Retention scoring (1-5 scale)
+- File attachments for documents (PDF, images, text)
+- Review scheduling with intelligent intervals
+
+###  AI Integration
+- Natural language task parsing using Hugging Face models
+- Sentiment analysis for task emotional tone
+- Habit pattern analysis and recommendations
+- Optimal time prediction for new habits
+- Smart scheduling based on energy profiles
+
+## Tech Stack
+
+### Backend
+- **PHP** (>=7.4) - Core application logic
+- **MySQL** - Database management
+- **Python 3** - AI/ML integration scripts
+- **Hugging Face Transformers** - NLP models
+
+### Frontend
+- **HTML5** - Structure
+- **CSS3** - Styling with custom properties/variables
+- **JavaScript** - Interactive features and AJAX calls
+- **Chart.js** - Data visualization
+
+### AI/ML Models
+- **distilbert-base-uncased** - Text classification for priority analysis
+- **bertweet-base-sentiment-analysis** - Sentiment analysis for tasks
+- Custom Python scripts for habit analysis and scheduling
+
+## 📁 Project Structure
+
 pacepilot/
-├── ai_integration/
-│   ├── habit_engine.py      # Habit analysis & predictions
-│   ├── scheduler.py         # Task scheduling algorithms
-│   └── task_parser.py       # Natural language parsing
-├── docs/
-│   ├── schema.sql           # Database structure
-│   └── seed.sql             # Sample data
-├── auth.php                 # Login/Register system
-├── config.php               # Configuration & DB connection
-├── dashboard.php            # Main dashboard
-├── tasks.php                # Task management
-├── habits.php               # Habit tracking
-├── goals.php                # Goal setting
-├── media.php                # Media management
-├── settings.php             # User settings
-└── index.php                # Landing page
+
+├── ai_integration/ # Python AI scripts
+
+│ ├── habit_engine.py # Habit analysis and prediction
+
+│ ├── scheduler.py # Smart task scheduling
+
+│ └── task_parser.py # Natural language task parsing
+
+├── assets/ # CSS, JS files
+
+├── docs/ # Documentation
+
+│ ├── PacePilot.docx # Project overview
+
+│ ├── schema.sql # Database schema
+
+│ └── seed.sql # Sample data
+
+├── auth.php # Authentication system
+
+├── config.php # Configuration file
+
+├── dashboard.php # Main dashboard
+
+├── tasks.php # Task management
+
+├── habits.php # Habit tracking
+
+├── goals.php # Goal setting
+
+├── media.php # Media learning system
+
+├── settings.php # User settings
+
+├── index.php # Landing page
+
+└── README.md # This file
 
 
-💾 Database Schema (Core Tables)
--- Users & Authentication
-users, sessions, login_attempts
+## 🗄️ Database Schema
 
--- Productivity Modules
-tasks, habits, habit_completions, goals, goal_tasks
+The database consists of the following main tables:
+- **users** - User authentication and profiles
+- **tasks** - Task management with priority, duration, due dates
+- **habits** - Habit tracking with streak and frequency
+- **habit_completions** - Historical habit completion data
+- **goals** - Goal setting with target dates
+- **goal_tasks** - Sub-tasks for goals
+- **media** - Learning materials with spaced repetition
+- **media_files** - File attachments for media items
+- **sessions** - User session management
+- **login_attempts** - Security tracking
 
--- Media Tracking
-media, media_files, media_reviews
-Key Relationships: All tables linked to users(id) with ON DELETE CASCADE
+##  Installation & Setup
 
-Installation in 5 Steps
+### Prerequisites
+- Web server (Apache/Nginx) or XAMPP/WAMP/MAMP
+- PHP >= 7.4
+- MySQL
+- Python 3 with pip
+- Git
 
-Prerequisites
-PHP 8.0+, MySQL 5.7+, Python 3.8+
-pip, Composer, Web server (Apache/Nginx)
-
-Step 1: Clone & Setup Database
+### Step 1: Clone the Repository
 
 git clone https://github.com/Varsha-012005/pacepilot.git
 cd pacepilot
-mysql -u root -p < docs/schema.sql    # Create tables
-mysql -u root -p pacepilot < docs/seed.sql   # Optional: sample data
-Step 2: Configure Database
-Edit config.php:
+
+Step 2: Set Up the Database
+Create a MySQL database named pacepilot
+
+Import the schema:
+
+mysql -u root -p pacepilot < docs/schema.sql
+(Optional) Import sample data:
+
+mysql -u root -p pacepilot < docs/seed.sql
+Step 3: Configure the Application
+Edit config.php with your database credentials:
 
 define('DB_HOST', 'localhost');
 define('DB_NAME', 'pacepilot');
-define('DB_USER', 'your_username');
+define('DB_USER', 'root');
 define('DB_PASS', 'your_password');
-Step 3: Install Python Dependencies
-pip install transformers torch mysql-connector-python numpy
-Step 4: Set Python Path
-In config.php:
 
-$pythonPath = 'C:\Users\YourUsername\AppData\Local\Programs\Python\Python311\python.exe';
-Step 5: Get Hugging Face Token
-Sign up at huggingface.co
+Step 4: Install Python Dependencies
+pip install transformers torch mysql-connector-python
+Step 5: Configure Python Path
+In config.php, update the Python path to match your system:
 
-Generate token at Settings → Tokens
+$pythonPath = 'C:\\Users\\YourUsername\\AppData\\Local\\Programs\\Python\\Python311\\python.exe';
+Step 6: Run the Application
+Start your web server and MySQL
 
-Update config.php:
-define('HF_API_KEY', 'your_new_token_here');
+Navigate to http://localhost/pacepilot
 
- Security Features
-Password hashing with pepper
-Session management with CSRF protection
-Login attempt limiting (5 attempts, 15-min lockout)
-Input sanitization & prepared statements
+Register a new account or use the seeded test account
 
-XSS prevention
+ How the AI Integration Works
+Natural Language Task Parsing
+User enters a task description (e.g., "Write a 30-minute project report by Friday")
 
- AI Features Explained
-1. Natural Language Task Parsing (task_parser.py)
-text
-Input: "Write 30-min report by Friday"
-Output: {
-  "task": "Write report",
-  "duration": 30,
-  "priority": "high",
-  "time_suggestion": "morning",
-  "sentiment": "neutral"
-}
-2. Habit Engine (habit_engine.py)
-Analyzes completion patterns
-Predicts optimal time for new habits
+JavaScript sends AJAX request to PHP
+
+PHP calls Python script with the task text
+
+Python uses Hugging Face models to analyze:
+
+Priority classification
+
+Duration estimation
+
+Sentiment analysis
+
+Time suggestion
+
+Structured JSON returned to PHP and displayed to user
+
+Habit Analysis
+Analyzes user's habit patterns and completion history
+
+Calculates consistency scores
+
 Generates personalized suggestions
 
-3. Smart Scheduler (scheduler.py)
-Prioritizes based on deadlines
+Predicts optimal times for new habits
 
-Considers energy levels (morning/afternoon/evening)
-Balances workload across days
+Smart Scheduling
+Considers task priorities and durations
 
- User Flow
-Register/Login at index.php
-Dashboard overview of all activities
-Add Tasks manually or via AI parsing
-Track Habits with one-click completion
-Set Goals with progress tracking
-Manage Media with spaced repetition reviews
-View Insights in dashboard charts
+Uses energy profiles (morning/afternoon/evening)
 
-🐛 Common Issues & Fixes
-Issue	Solution
-DB connection failed	Check credentials in config.php
-Python script not found	Verify Python path in config.php
-Hugging Face error	Check token validity & internet
-File upload fails	Check uploads/media/ permissions (755)
+Schedules high-priority tasks during peak energy times
+
+Integrates habits into daily routine
+
+📊Sample Usage
+Adding a Task with AI
+Go to Tasks → AI Assistant tab
+
+Enter: "Read 30 pages of Atomic Habits after dinner"
+
+AI parses to:
+
+Title: "Read Atomic Habits"
+
+Duration: 30 minutes
+
+Priority: medium
+
+Time suggestion: evening
+
+Tracking a Habit
+Go to Habits → Add New Habit
+
+Enter habit name, frequency, and preferred time
+
+Click "Complete" each day to maintain streak
+
+View AI analysis for improvement suggestions
